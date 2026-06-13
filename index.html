@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ちゅとひなたんの”はに～カフェ” 注文サイト</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #fcf8f2;
+            color: #4a3728;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        h1 {
+            text-align: center;
+            font-size: 24px;
+            color: #8b5a2b;
+            border-bottom: 2px dashed #d1b89d;
+            padding-bottom: 10px;
+        }
+        .section-title {
+            font-size: 16px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        input[type="text"], select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 1px solid #d1b89d;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .menu-item {
+            border: 1px solid #e6dec9;
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+            background: #fffdf9;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .menu-item:hover {
+            background: #f5edd6;
+        }
+        .menu-item.selected {
+            border-color: #8b5a2b;
+            background: #f5edd6;
+            font-weight: bold;
+        }
+        .menu-icon {
+            font-size: 30px;
+            margin-bottom: 5px;
+        }
+        .btn-submit {
+            display: block;
+            width: 100%;
+            background-color: #8b5a2b;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            margin-top: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px rgba(0,0,0,0.1);
+        }
+        .btn-submit:active {
+            transform: translateY(2px);
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>☕️ はに～カフェ 注文サイト ☕️</h1>
+    
+    <!-- お名前/宅配場所入力 -->
+    <div class="section-title">お名前/宅配場所</div>
+    <input type="text" id="customer-name" placeholder="例：とー、山本家のリビング">
+
+    <!-- メニュー選択 -->
+    <div class="section-title">メニューを選んでね</div>
+    <div class="menu-grid">
+        <div class="menu-item" onclick="selectMenu(this, 'カフェラテ')">
+            <div class="menu-icon">☕️</div>
+            <div>カフェラテ</div>
+        </div>
+        <div class="menu-item" onclick="selectMenu(this, 'ホワイトモカ')">
+            <div class="menu-icon">⛄</div>
+            <div>ホワイトモカ</div>
+        </div>
+        <div class="menu-item" onclick="selectMenu(this, 'オレンジジュース')">
+            <div class="menu-icon">🧃</div>
+            <div>オレンジジュース</div>
+        </div>
+        <div class="menu-item" onclick="selectMenu(this, '本日の新作')">
+            <div class="menu-icon">🤫</div>
+            <div>本日の新作</div>
+        </div>
+    </div>
+
+    <!-- 注文ボタン -->
+    <button class="btn-submit" onclick="sendOrder()">注文を確定する</button>
+</div>
+
+<script>
+    let selectedItem = "";
+
+    // メニューを選んだときの動き
+    function selectMenu(element, itemName) {
+        // すべての選択を解除
+        const items = document.querySelectorAll('.menu-item');
+        items.forEach(item => item.classList.remove('selected'));
+        
+        // クリックされたものだけを選択状態にする
+        element.classList.add('selected');
+        selectedItem = itemName;
+    }
+
+    // 注文ボタンを押したときの動き
+    function sendOrder() {
+        const name = document.getElementById('customer-name').value;
+        
+        if (!name) {
+            alert('お名前を入力してください！');
+            return;
+        }
+        if (!selectedItem) {
+            alert('メニューを選んでください！');
+            return;
+        }
+
+        // 注文内容のテキストを作成
+        const orderText = `【おうちカフェ注文】\nお名前: ${name}\n注文: ${selectedItem}`;
+        
+        // 🌟 ここがポイント：LINEアプリを立ち上げて、注文文を自動入力するリンク
+        const lineUrl = `https://line.me/R/share?text=${encodeURIComponent(orderText)}`;
+        
+        // LINEを立ち上げる（LINEが入っていない端末用には、メール立ち上げなども選べます）
+        window.location.href = lineUrl;
+    }
+</script>
+
+</body>
+</html>
